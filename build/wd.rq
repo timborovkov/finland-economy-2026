@@ -1,0 +1,8 @@
+SELECT ?c ?cLabel ?hqLabel ?hqm ?coord ?hqcoord ?rev ?revt ?emp ?empt ?indLabel WHERE {
+ ?c wdt:P17 wd:Q33 . 
+ { ?c p:P2139 ?rs . ?rs ps:P2139 ?rev . OPTIONAL{?rs pq:P585 ?revt} } 
+ OPTIONAL{?c wdt:P159 ?hq . OPTIONAL{?hq wdt:P625 ?hqcoord}}
+ OPTIONAL{?c wdt:P452 ?ind}
+ OPTIONAL{?c p:P1128 ?es . ?es ps:P1128 ?emp . OPTIONAL{?es pq:P585 ?empt}}
+ SERVICE wikibase:label { bd:serviceParam wikibase:language "en,fi". }
+} ORDER BY DESC(?rev) LIMIT 3000
