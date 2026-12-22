@@ -5,6 +5,7 @@ import {government, people} from './views-scene.js';
 import {trade} from './views-trade.js';
 import {model} from './model.js';
 import {sources} from './sources.js';
+import {startAnalytics} from './analytics.js';
 const V = {places, production, trade, companies, government, people, model, sources};
 const load = document.getElementById('load'), files = ['geo', 'munis', 'nation', 'io', 'trade', 'world', 'companies', 'sites', 'airports'];
 let got = 0, cur = null;
@@ -22,7 +23,7 @@ function go() {
 try {
   await Promise.all(files.map(grab)); D.companies.sort((a, b) => b.rev - a.rev);
   buildMap(); start(); go(); addEventListener('hashchange', go); onTheme(() => { const k = cur; V[k].leave(); V[k].enter(); });
-  load.remove(); document.documentElement.dataset.ready = '1';
+  load.remove(); document.documentElement.dataset.ready = '1'; startAnalytics();
 } catch (e) { console.error(e); load.innerHTML = '<b>The map could not start</b><span></span>'; load.querySelector('span').textContent = e.message + '. Reload the page to try again.'; }
 document.getElementById('fold').onclick = e => { const p = document.getElementById('panel'), c = p.classList.toggle('shut'); e.currentTarget.setAttribute('aria-expanded', !c); e.currentTarget.textContent = c ? 'Show panel' : 'Hide panel'; };
 addEventListener('claude:export', e => e.detail.setRows?.('#mlist', (D.munis || []).map(m => ({Municipality: m.n, Population: String(m.pop), Jobs: String(m.jobs), 'Median income €': String(m.inc), 'Employment rate %': String(m.er)}))));
