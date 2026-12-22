@@ -2,6 +2,8 @@
 
 An interactive 3D model of Finland's economy, built from public statistics.
 
+Live at https://finland-economy-2026.timb.dev
+
 - **Places:** jobs, population and turnover in 308 municipalities
 - **Production:** 19 regions and 64 industries
 - **Trade:** exports and imports as stacked containers, by partner, product and year
