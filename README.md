@@ -28,6 +28,10 @@ To run it as it is deployed, with Caddy in Docker:
 docker build -t finland-economy . && docker run --rm -p 8080:8080 finland-economy
 ```
 
+## Analytics
+
+The live site uses Google Analytics, only after a visitor allows it. The measurement ID is at the top of `site/js/analytics.js`. If you host your own copy, replace it with yours, or empty it to switch analytics off.
+
 ## What is where
 
 | Path | Contents |

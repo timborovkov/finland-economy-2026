@@ -1,5 +1,5 @@
-// Google Analytics, only after a visitor says yes. With no measurement ID nothing here runs: no prompt, no request.
-const ID = '';
+// Google Analytics, only after a visitor says yes. Empty the ID to switch it off.
+const ID = 'G-PFRXGGQGWT';
 const KEY = 'analytics-choice', view = () => location.hash.slice(1) || 'places';
 const saved = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
 let bar = null, sending = false;
