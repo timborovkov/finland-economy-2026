@@ -50,10 +50,12 @@ Read in December 2026. The Sources view in the page lists every table and year.
 - [Natural Earth](https://www.naturalearthdata.com/), neighbouring coasts, lakes and the world map
 - Stock listings, Asiakastieto, company releases and Wikipedia, for large companies
 
-Each source keeps its own terms of use.
-
 ## Limits
 
 - Figures for 2025 from the national accounts are preliminary.
 - The company list is a hand-built sample of large companies, not a complete register, and not every figure was checked against an annual report.
 - The shock model assumes fixed recipes, fixed prices and no shortage of workers or capacity. It shows the size of an exposure and is not a forecast.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The figures in `site/data/` come from the sources above and keep their terms.
